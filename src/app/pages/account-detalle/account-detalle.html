@@ -1,0 +1,27 @@
+<div class="container mt-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">Detalle de la cuenta</h2>
+  </div>
+
+  @if (selectAccount) {
+    <div class="card shadow-lg border-primary mb-3">
+      <div class="card-body">
+        <h4 class="card-title text-success">
+          <i class="bi bi-person-circle m-2"></i>
+          {{ selectAccount.name }}
+        </h4>
+        <p class="card-text"><strong>ID:</strong> {{ selectAccount._id }}</p>
+        <p class="card-text"><strong>Document:</strong> {{ selectAccount.document }}</p>
+        <p class="card-text"><strong>Email:</strong> {{ selectAccount.email }}</p>
+        <p class="card-text"><strong>Phone:</strong> {{ selectAccount.phone }}</p>
+        <p class="card-text"><strong>Address:</strong> {{ selectAccount.address }}</p>
+        <p class="card-text"><strong>Role:</strong> {{ selectAccount.role }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning text-center" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      No hay cuenta seleccionada
+    </div>
+  }
+</div>

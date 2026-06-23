@@ -1,0 +1,52 @@
+<div class="mt-5">
+  <form [formGroup]="accountForm" (submit)="handleSubmit()">
+
+    <div class="mb-3">
+      <label for="accountDocument" class="form-label">Document</label>
+      <input type="text" class="form-control" id="accountDocument" aria-describedby="name" formControlName="document">
+    </div>
+    @if(document.invalid && document.touched) {
+    <p>Documento requerido</p>
+    }
+
+    <div class="mb-3">
+      <label for="accountName" class="form-label">Name</label>
+      <input type="text" class="form-control" id="accountName" aria-describedby="name" formControlName="name">
+    </div>
+    @if(name.invalid && name.touched) {
+    <p>Nombre requerido</p>
+    }
+
+    <div class="mb-3">
+      <label for="accountEmail" class="form-label">Email</label>
+      <input type="text" class="form-control" id="accountEmail" aria-describedby="email" formControlName="email">
+    </div>
+    @if(email.invalid && email.touched) {
+    <p>Email requerido</p>
+    }
+
+    <div class="mb-3">
+      <label for="accountPhone" class="form-label">Phone</label>
+      <input type="text" class="form-control" id="accountPhone" aria-describedby="phone" formControlName="phone">
+    </div>
+    @if(phone.invalid && phone.touched) {
+    <p>Telefono requerido</p>
+    }
+
+    <div class="mb-3">
+      <label for="accountAddress" class="form-label">Address</label>
+      <input type="text" class="form-control" id="accountAddress" aria-describedby="address" formControlName="address">
+    </div>
+    @if(address.invalid && address.touched) {
+    <p>Direccion requerida</p>
+    }
+
+    <div class="mb-3">
+      <label for="accountRole" class="form-label">Role</label>
+      <input type="text" class="form-control" id="accountRole" aria-describedby="role" formControlName="role">
+    </div>
+
+    <button [disabled]="accountForm.invalid" class="btn btn-primary">Submit</button>
+
+  </form>
+</div>

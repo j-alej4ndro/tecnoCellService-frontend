@@ -1,0 +1,55 @@
+
+<div class="d-flex justify-content-between align-items-center m-5">
+  <h1>Pagina de Accounts</h1>
+  <a class="text-reset" routerLink="/accountcrear">
+    <button class="btn btn-success">Crear</button>
+  </a>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th hidden>ID</th>
+            <th>Document</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Role</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (account of accountService.accounts(); track account._id) {
+            <tr>
+              <td hidden>{{ account._id }}</td>
+              <td>{{ account.document }}</td>
+              <td>
+                <a [routerLink]="['/accounts', account._id]" class="text-reset">
+                  {{ account.name }}
+                </a>
+              </td>
+              <td>{{ account.email }}</td>
+              <td>{{ account.phone }}</td>
+              <td>{{ account.address }}</td>
+              <td>{{ account.role }}</td>
+              <td class="d-flex justify-content-around">
+                <a [routerLink]="['/accountcrear', account._id]" class="text-reset">
+                  <button class="btn btn-primary btn-sm">Actualizar</button>
+                </a>
+                <button class="btn btn-danger btn-sm"
+                (click)="deleteAccount(account._id)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
